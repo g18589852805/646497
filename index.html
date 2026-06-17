@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>熊猫·5方位-幻术版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        :root {
+            --bg-primary: #FFFFFF;
+            --bg-surface: #FFFFFF;
+            --bg-glass: #FFFFFF;
+            --text-primary: #1F1F1F;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --accent: #007AFF;
+            --accent-gradient: linear-gradient(135deg, #007AFF, #0A84FF);
+            --success: #34C759;
+            --warning: #FF9500;
+            --error: #FF3B30;
+            --purple: #BF5AF2;
+            --orange: #FF9F0A;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            --radius-full: 999px;
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        [data-theme="dark"] {
+            --bg-primary: #000000;
+            --bg-surface: #1C1C1E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #98989D;
+            --text-tertiary: #636666;
+        }
+        body {
+            background: #FFFFFF;
+            font-family: -apple-system, 'SF Pro Display', 'SF Pro Rounded', sans-serif;
+            min-height: 100vh;
+            padding: 16px 14px 30px;
+            color: var(--text-primary);
+            background-attachment: fixed;
+        }
+        body[data-theme="dark"] {
+            background: #000000;
+        }
+        .main-container {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding: 12px 16px;
+            background: var(--bg-surface);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-md);
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            text-align: left;
+        }
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: left;
+        }
+        .nav-btn {
+            background: var(--bg-primary);
+            border: 1px solid #E5E5EA;
+            width: 40px;
+            height: 40px;
+            border-radius: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nav-btn:active { transform: scale(0.94); }
+        .status-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-2xl);
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: flex-start;
+            gap: 18px;
+            align-items: center;
+            text-align: left;
+            flex-wrap: wrap;
+        }
+        .status-item {
+            text-align: left;
+        }
+        .status-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        .status-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .status-value.hit {
+            color: var(--success);
+        }
+        .status-value.warn {
+            color: var(--warning);
+        }
+        .hero-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-2xl);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-lg);
+            text-align: left;
+        }
+        .hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .hero-live {
+            background: rgba(255,59,48,0.12);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--error);
+        }
+        .hero-balls {
+            display: flex;
+            justify-content: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .ball {
+            width: 60px;
+            height: 60px;
+            background: #F2F2F7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: #1c1c1e;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border: 1px solid #E5E5EA;
+        }
+        [data-theme="dark"] .ball {
+            background: #3a3a3c;
+            color: white;
+        }
+        .period {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 6px;
+            text-align: left;
+        }
+        .sum {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: left;
+        }
+        .countdown {
+            margin-top: 14px;
+            padding: 8px 12px;
+            background: rgba(0,122,255,0.08);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            color: var(--accent);
+            text-align: left;
+            display: inline-block;
+            font-size: 13px;
+        }
+        .predict-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-2xl);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-lg);
+            text-align: left;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .card-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: left;
+        }
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-generate {
+            background: var(--accent-gradient);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 10px rgba(0,122,255,0.15);
+        }
+        .btn-generate:active { transform: scale(0.96); }
+        .btn-generate:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-copy {
+            background: var(--purple);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-copy:active { transform: scale(0.96); }
+        .kill-section {
+            background: rgba(0,122,255,0.08);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: left;
+            margin-bottom: 14px;
+            border: 1px solid rgba(0,122,255,0.15);
+        }
+        .kill-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            text-align: left;
+        }
+        .kill-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-align: left;
+        }
+        .rec-section {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .rec-item {
+            flex: 1;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: left;
+        }
+        .rec-item:nth-child(1) {
+            background: rgba(52,199,89,0.08);
+            border: 1px solid rgba(52,199,89,0.15);
+        }
+        .rec-item:nth-child(2) {
+            background: rgba(255,159,10,0.08);
+            border: 1px solid rgba(255,159,10,0.15);
+        }
+        .rec-label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-bottom: 6px;
+            text-align: left;
+        }
+        .rec-item:nth-child(1) .rec-label {
+            color: var(--success);
+        }
+        .rec-item:nth-child(2) .rec-label {
+            color: var(--orange);
+        }
+        .rec-value {
+            font-size: 24px;
+            font-weight: 800;
+            text-align: left;
+        }
+        .rec-item:nth-child(1) .rec-value {
+            color: var(--success);
+        }
+        .rec-item:nth-child(2) .rec-value {
+            color: var(--orange);
+        }
+        .history-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-2xl);
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: left;
+        }
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .history-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: left;
+        }
+        .history-accuracy {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: left;
+            margin-bottom: 14px;
+        }
+        .history-accuracy span {
+            color: var(--success);
+            font-weight: 700;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            text-align: left;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            text-align: left;
+        }
+        th {
+            background: var(--bg-primary);
+            padding: 10px 6px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid #E5E5EA;
+            text-align: left;
+        }
+        td {
+            padding: 8px 6px;
+            text-align: left;
+            border-bottom: 1px solid #F2F2F7;
+        }
+        .correct { 
+            color: var(--purple) !important; 
+            font-weight: 700; 
+        }
+        .wrong { color: var(--error); font-weight: 600; }
+        .open-cell { font-size: 11px; line-height: 1.3; text-align: left; }
+        .announcement-drawer {
+            margin-bottom: 16px;
+            background: var(--bg-surface);
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .announcement-header {
+            padding: 14px 16px;
+            background: rgba(0,122,255,0.06);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+        .announcement-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 16px;
+            background: var(--bg-surface);
+        }
+        .announcement-content.open {
+            max-height: 300px;
+            padding: 14px 16px;
+        }
+        .announcement-body {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            text-align: left;
+        }
+        .footer {
+            text-align: left;
+            padding: 14px;
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="nav-bar">
+        <div class="nav-logo">
+            <div class="logo-icon">🐼</div>
+            <div class="logo-text">
+                <h1>熊猫·5方位</h1>
+                <p>幻术世界版</p>
+            </div>
+        </div>
+        <button class="nav-btn" id="themeBtn">🌓</button>
+    </div>
+    <div class="status-card">
+        <div class="status-item">
+            <div class="status-label">当前使用区间</div>
+            <div class="status-value" id="currentRange">--</div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">27期整体命中率</div>
+            <div class="status-value" id="currentAccuracy">--</div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">近10期命中率</div>
+            <div class="status-value" id="recent10Accuracy">--</div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">区间切换次数</div>
+            <div class="status-value" id="switchCount">0</div>
+        </div>
+    </div>
+    <div class="hero-card">
+        <div class="hero-header">
+            <span>🎲 最新开奖</span>
+            <span class="hero-live">● LIVE</span>
+        </div>
+        <div class="hero-balls">
+            <div class="ball"><span id="num1">--</span></div>
+            <div class="ball"><span id="num2">--</span></div>
+            <div class="ball"><span id="num3">--</span></div>
+        </div>
+        <div class="period" id="latestPeriod">----期</div>
+        <div class="sum" id="latestSum">和值：-- / --</div>
+        <div class="countdown" id="countdown">加载中...</div>
+    </div>
+    <div class="predict-card">
+        <div class="card-header">
+            <h3>🔮 下期三门池</h3>
+            <div class="card-actions">
+                <button class="btn-generate" id="generateBtn">✨ 生成预测 ✨</button>
+                <button class="btn-copy" id="copyBtn">📋 复制</button>
+            </div>
+        </div>
+        <div class="kill-section">
+            <div class="kill-label">📌 主推（优先）</div>
+            <div class="kill-value" id="killValue">--</div>
+        </div>
+        <div class="rec-section">
+            <div class="rec-item">
+                <div class="rec-label">📌 次推</div>
+                <div class="rec-value" id="rec1">--</div>
+            </div>
+            <div class="rec-item">
+                <div class="rec-label">📌 防守（兜底）</div>
+                <div class="rec-value" id="rec2">--</div>
+            </div>
+        </div>
+    </div>
+    <div class="announcement-drawer">
+        <div class="announcement-header" id="announcementHeader">
+            <span>📢 系统公告</span>
+            <span id="announcementToggle">▼</span>
+        </div>
+        <div class="announcement-content" id="announcementContent">
+            <div class="announcement-body">
+                其实你根本没中奖<br>
+                一切都是我的幻术罢了<br>
+                幻术世界有什么不好<br>
+                现实太残酷
+            </div>
+        </div>
+    </div>
+    <div class="history-card">
+        <div class="history-header">
+            <span class="history-title">📜 最近27期自动回测</span>
+            <button class="nav-btn" id="refreshBacktestBtn" style="width:36px;height:36px;">🔄</button>
+        </div>
+        <div class="history-accuracy" id="historyAccuracy">回测命中率：<span>--</span></div>
+        <div class="table-wrapper">
+            <table>
+                 <thead>
+                      <tr><th>期号</th><th>上期开奖</th><th>预测三组</th><th>实际开奖</th><th>结果</th></tr>
+                 </thead>
+                 <tbody id="historyBody">
+                      <tr><td colspan="5" style="text-align:left;">回测数据加载中...</td></tr>
+                 </tbody>
+               </table>
+        </div>
+    </div>
+    <div class="footer">熊猫·5方位 · 仅供娱乐</div>
+</div>
+
+<!-- Toast 提示 -->
+<div class="toast" id="toast"></div>
+
+<script>
+    const SEQUENCES = [
+        [0,3,9,12,15,18,21,24,27],
+        [1,4,7,10,13,16,19,22,25],
+        [2,5,8,11,14,17,20,23,26]
+    ];
+    const COMBINATION_RULES = {
+        sameSequence: {
+            '小双': ['小双', '大双', '大单'],
+            '小单': ['小单', '大单', '大双'],
+            '大双': ['大双', '小双', '小单'],
+            '大单': ['大单', '小单', '小双']
+        },
+        diffSequence: {
+            '小双': ['小双', '小单', '大单'],
+            '小单': ['小单', '小双', '大双'],
+            '大双': ['大双', '大单', '小单'],
+            '大单': ['大单', '大双', '小双']
+        }
+    };
+    function getTypeFromSum(sum) {
+        const size = sum < 14 ? '小' : '大';
+        const parity = sum % 2 === 0 ? '双' : '单';
+        return size + parity;
+    }
+    function mulberry32(seed) {
+        let s = seed;
+        return () => {
+            s = (s | 0) + 0x6D2B79F5 | 0;
+            let t = Math.imul(s ^ s >>> 15, s | 1);
+            t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+    }
+    let currentRange = { min: 0.25, max: 0.55 };
+    function generateFixedRandom(expect) {
+        const periodNum = parseInt(expect);
+        const rnd = mulberry32(periodNum);
+        const rangeWidth = currentRange.max - currentRange.min;
+        return Number((rnd() * rangeWidth + currentRange.min).toFixed(8));
+    }
+    function getSequenceIndexes(num) {
+        const indexes = [];
+        SEQUENCES.forEach((seq, idx) => { if (seq.includes(num)) indexes.push(idx); });
+        return indexes;
+    }
+    function isSameSequence(num1, num2) {
+        const seq1 = getSequenceIndexes(num1), seq2 = getSequenceIndexes(num2);
+        return seq1.some(idx => seq2.includes(idx));
+    }
+    function splitAndSum(num) {
+        let sum = 0;
+        const str = num.toString().replace('.', '');
+        for (let char of str) sum += parseInt(char);
+        return sum;
+    }
+    function predictNextPeriod(currentNums, currentExpect, currentSum, currentType, customRange = null) {
+        const useRange = customRange || currentRange;
+        const periodNum = parseInt(currentExpect);
+        const rnd = mulberry32(periodNum);
+        const rangeWidth = useRange.max - useRange.min;
+        const randomNum = Number((rnd() * rangeWidth + useRange.min).toFixed(8));
+        const product = randomNum * currentSum;
+        const roundedProduct = Number(product.toFixed(3));
+        const finalSum = splitAndSum(roundedProduct);
+        const finalType = getTypeFromSum(finalSum);
+        const randDecimalStr = randomNum.toFixed(8).split('.')[1];
+        const randFirstThree = randDecimalStr.slice(0, 3);
+        const randSum = splitAndSum(randFirstThree);
+        const sameSeq = isSameSequence(randSum, currentSum);
+        let predictGroups = sameSeq ? COMBINATION_RULES.sameSequence[finalType] : COMBINATION_RULES.diffSequence[finalType];
+        return { randomNum, product, roundedProduct, finalSum, finalType, randFirstThree, randSum, sameSeq, predictGroups };
+    }
+
+    function calcAccuracy(range, history, testCount) {
+        const max = Math.min(testCount, history.length - 1);
+        if (max <= 0) return 0;
+        let correct = 0;
+        for (let i = 0; i < max; i++) {
+            const t = history[i], p = history[i+1];
+            const res = predictNextPeriod(p.nums, p.expect, p.sum, p.type, range);
+            let ok = (t.sum === 13 || t.sum === 14) ? true : res.predictGroups.includes(t.type);
+            if (ok) correct++;
+        }
+        return Number(((correct / max) * 100).toFixed(2));
+    }
+
+    function generateRangePool() {
+        const pool = [];
+        const step = 0.05;
+        for (let min = 0; min <= 0.8; min += step) {
+            for (let max = min + 0.2; max <= Math.min(min + 0.5, 1); max += step) {
+                pool.push({ min: Number(min.toFixed(2)), max: Number(max.toFixed(2)) });
+            }
+        }
+        return pool;
+    }
+    const RANGE_POOL = generateRangePool();
+    let switchCount = 0;
+
+    function autoOptimizeRange(historyData) {
+        const list50 = RANGE_POOL.map(r => ({ range: r, acc50: calcAccuracy(r, historyData, 50) }));
+        list50.sort((a,b) => b.acc50 - a.acc50);
+        const top50 = list50.slice(0, 10);
+
+        const list27 = top50.map(item => ({ ...item, acc27: calcAccuracy(item.range, historyData, 27) }));
+        list27.sort((a,b) => b.acc27 - a.acc27);
+        const top27 = list27.slice(0, 5);
+
+        const list10 = top27.map(item => ({ ...item, acc10: calcAccuracy(item.range, historyData, 10) }));
+        list10.sort((a,b) => b.acc10 - a.acc10);
+        const best = list10[0];
+
+        // 只有在最优区间命中率明显更高时才切换
+        const curr27 = calcAccuracy(currentRange, historyData, 27);
+        const curr10 = calcAccuracy(currentRange, historyData, 10);
+
+        let isSwitched = false;
+        if (best && (best.acc27 > curr27 + 2 || best.acc10 > curr10 + 2)) {
+            currentRange = best.range;
+            switchCount++;
+            isSwitched = true;
+            localStorage.setItem('panda_current_range', JSON.stringify(currentRange));
+            localStorage.setItem('panda_switch_count', switchCount.toString());
+        }
+
+        return { currentRange, currentAccuracy27: curr27, currentAccuracy10: curr10, isSwitched };
+    }
+
+    function updateRangeStatus(accuracy27, accuracy10) {
+        document.getElementById('currentRange').textContent = `${currentRange.min}~${currentRange.max}`;
+        const el27 = document.getElementById('currentAccuracy');
+        el27.textContent = `${accuracy27}%`;
+        el27.className = 'status-value';
+        accuracy27 >= 80 ? el27.classList.add('hit') : el27.classList.add('warn');
+        
+        const el10 = document.getElementById('recent10Accuracy');
+        el10.textContent = `${accuracy10}%`;
+        el10.className = 'status-value';
+        accuracy10 >= 80 ? el10.classList.add('hit') : el10.classList.add('warn');
+        
+        document.getElementById('switchCount').textContent = switchCount;
+    }
+
+    let backtestRecords = [];
+    function autoBacktestHistory(historyData) {
+        const maxCount = Math.min(27, historyData.length - 1);
+        if (maxCount <= 0) return;
+        const list = [];
+        for (let i = 0; i < maxCount; i++) {
+            const t = historyData[i], p = historyData[i+1];
+            const res = predictNextPeriod(p.nums, p.expect, p.sum, p.type);
+            const ok = (t.sum ===13 || t.sum ===14) ? true : res.predictGroups.includes(t.type);
+            list.push({ period:t.expect, predictGroups:res.predictGroups, actual:t, isCorrect:ok });
+        }
+        backtestRecords = list;
+        renderBacktest();
+    }
+
+    function renderBacktest() {
+        const tbody = document.getElementById('historyBody');
+        const correct = backtestRecords.filter(x=>x.isCorrect).length;
+        const total = backtestRecords.length;
+        const acc = total ? ((correct/total)*100).toFixed(2) : 0;
+        let html = '';
+        for(let rec of backtestRecords) {
+            const prev = `${rec.actual.nums.join('+')}=${rec.actual.sum}<br>${rec.actual.type}`;
+            const resultText = rec.isCorrect ? '🈵 中奖' : '❌ 未中';
+            html += `<tr>
+                <td>${rec.period}</td>
+                <td class="open-cell">${prev}</td>
+                <td>${rec.predictGroups.join(' ')}</td>
+                <td class="open-cell">${prev}</td>
+                <td class="${rec.isCorrect?'correct':'wrong'}">${resultText}</td>
+             </tr>`;
+        }
+        tbody.innerHTML = html;
+        document.getElementById('historyAccuracy').innerHTML = `最近27期回测命中率：<span>${acc}%</span> (${correct}/${total})`;
+    }
+
+    const API_URL = 'https://super.pc28998.com/history/JND28';
+    const PERIOD_INTERVAL = 210;
+    let lotteryHistory = [];
+    let countdownInterval, autoRefreshTimer;
+    let isRequesting = false;
+
+    function updateLatestDisplay() {
+        if(!lotteryHistory.length) return;
+        const l = lotteryHistory[0];
+        document.getElementById('num1').textContent = l.nums[0];
+        document.getElementById('num2').textContent = l.nums[1];
+        document.getElementById('num3').textContent = l.nums[2];
+        document.getElementById('latestPeriod').textContent = l.expect+'期';
+        document.getElementById('latestSum').textContent = `和值：${l.sum} / ${l.type}`;
+    }
+
+    function startCountdown() {
+        if(!lotteryHistory.length) return;
+        clearInterval(countdownInterval);
+        const l = lotteryHistory[0];
+        const next = (l.opentime + PERIOD_INTERVAL) * 1000;
+        const upd = () => {
+            const d = next - Date.now();
+            if(d <= 0) {
+                document.getElementById('countdown').textContent = '🔄 已开奖，正在重新筛选最优区间...';
+                fetchLotteryData(true);
+                return;
+            }
+            const m = Math.floor(d/60000), s = Math.floor((d%60000)/1000);
+            document.getElementById('countdown').textContent = `⏳ ${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        };
+        upd();
+        countdownInterval = setInterval(upd, 1000);
+    }
+
+    async function fetchLotteryData(showTip=false) {
+        if(isRequesting) return false;
+        isRequesting = true;
+        try {
+            const res = await fetch(API_URL, { signal: AbortSignal.timeout(10000) });
+            const json = await res.json();
+            if(json.code===1 && json.data.length>0) {
+                lotteryHistory = json.data.slice(0,60).map(item=>{
+                    const nums = item.opencode.split(',').map(Number);
+                    const sum = nums.reduce((a,b)=>a+b,0);
+                    return {...item, nums, sum, type:getTypeFromSum(sum)};
+                });
+                const opt = autoOptimizeRange(lotteryHistory);
+                autoBacktestHistory(lotteryHistory);
+                updateRangeStatus(opt.currentAccuracy27, opt.currentAccuracy10);
+                updateLatestDisplay();
+                startCountdown();
+                if(lotteryHistory.length >= 2) generatePrediction();
+                if(showTip) {
+                    showToast(opt.isSwitched ? '✅ 已切换至最优区间' : '✅ 刷新成功');
+                }
+            }
+        } catch(e){
+            document.getElementById('countdown').textContent = '❌ 网络错误，正在重试...';
+        }
+        isRequesting = false;
+        return true;
+    }
+
+    let lastPrediction = { main: '--', second: '--', defense: '--' };
+
+    function generatePrediction() {
+        if(lotteryHistory.length<2) return;
+        const l = lotteryHistory[0];
+        const g = predictNextPeriod(l.nums, l.expect, l.sum, l.type).predictGroups;
+        // 确保有3个值
+        const main = g[0] || '--';
+        const second = g[1] || '--';
+        const defense = g[2] || '--';
+        
+        lastPrediction = { main, second, defense };
+        
+        document.getElementById('killValue').textContent = main;
+        document.getElementById('rec1').textContent = second;
+        document.getElementById('rec2').textContent = defense;
+    }
+
+    // ============================================================
+    // 🔧 复制功能：格式 = 主推：大双大单==防守:小单==13/14
+    // ============================================================
+    function copyPrediction() {
+        const main = lastPrediction.main;
+        const second = lastPrediction.second;
+        const defense = lastPrediction.defense;
+        
+        if (main === '--' || main === undefined) {
+            // 尝试重新生成
+            generatePrediction();
+            if (lastPrediction.main === '--' || lastPrediction.main === undefined) {
+                showToast('⚠️ 暂无预测数据，请先点击"生成预测"');
+                return;
+            }
+        }
+        
+        // 重新获取最新值
+        const m = lastPrediction.main;
+        const s = lastPrediction.second;
+        const d = lastPrediction.defense;
+        
+        // 构造复制文本：主推：大双大单==防守:小单==13/14
+        const text = `主推：${m}${s}==防守:${d}==13/14`;
+        
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✅ 已复制：' + text);
+            }).catch(() => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            showToast('✅ 已复制：' + text);
+        } catch(e) {
+            showToast('❌ 复制失败，请手动复制');
+        }
+        document.body.removeChild(textarea);
+    }
+
+    // Toast 提示
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => {
+            el.classList.remove('show');
+        }, 2500);
+    }
+
+    function initTheme() {
+        const dark = localStorage.getItem('panda_theme')==='dark';
+        document.body.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.getElementById('themeBtn').textContent=dark?'☀️':'🌓';
+    }
+    function toggleTheme() {
+        const dark = document.body.getAttribute('data-theme')==='dark';
+        document.body.setAttribute('data-theme', dark ? 'light' : 'dark');
+        document.getElementById('themeBtn').textContent=dark?'🌓':'☀️';
+        localStorage.setItem('panda_theme', dark ? 'light' : 'dark');
+    }
+    function initAnnounce() {
+        const h = document.querySelector('#announcementHeader');
+        const c = document.querySelector('#announcementContent');
+        const t = document.querySelector('#announcementToggle');
+        h.onclick = () => {
+            c.classList.toggle('open');
+            t.textContent = c.classList.contains('open') ? '▲' : '▼';
+        };
+    }
+    function initLocalRange() {
+        try{
+            const r = localStorage.getItem('panda_current_range');
+            const s = localStorage.getItem('panda_switch_count');
+            if(r) currentRange = JSON.parse(r);
+            if(s) switchCount = parseInt(s);
+        } catch(e){
+            currentRange = { min:0.25, max:0.55 };
+            switchCount = 0;
+        }
+    }
+    function bindEvents() {
+        document.getElementById('generateBtn').onclick = generatePrediction;
+        document.getElementById('copyBtn').onclick = copyPrediction;
+        document.getElementById('themeBtn').onclick = toggleTheme;
+        document.getElementById('refreshBacktestBtn').onclick = () => {
+            autoBacktestHistory(lotteryHistory);
+            const opt = autoOptimizeRange(lotteryHistory);
+            updateRangeStatus(opt.currentAccuracy27, opt.currentAccuracy10);
+            showToast('🔄 回测数据已刷新');
+        };
+    }
+
+    (async()=>{
+        initTheme();
+        initAnnounce();
+        initLocalRange();
+        bindEvents();
+        await fetchLotteryData();
+        autoRefreshTimer = setInterval(()=>fetchLotteryData(), 10000);
+    })();
+</script>
+</body>
+</html>
